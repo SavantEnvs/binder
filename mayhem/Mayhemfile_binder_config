@@ -1,0 +1,8 @@
+project: savantenvs/binder
+target: binder_config
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/binder_config/testsuite
+cmds:
+  - cmd: /mayhem/binder_config
+    libfuzzer: true

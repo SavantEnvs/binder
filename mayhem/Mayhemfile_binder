@@ -1,0 +1,11 @@
+project: savantenvs/binder
+target: binder
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/binder/testsuite
+cmds:
+  # The whole tool on a C++ header (the legacy target's `binder /test.hpp`), built with afl-clang-fast.
+  # binder exit()s on some inputs (context.cpp), so it is a file-input target, not in-process.
+  - cmd: /mayhem/binder_afl @@ --root-module m --prefix /tmp --suppress-errors --bind "" -- -x c++ -std=c++17 -resource-dir /usr/lib/llvm-19/lib/clang/19
+    afl: true
+    timeout: 30
